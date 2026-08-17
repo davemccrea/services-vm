@@ -42,11 +42,25 @@ log() {
 }
 
 mkdir -p "$(dirname "$log_file")" "$ingest_dir" "$audiobook_dir" "$staging_dir"
-touch "$state_file"
 
-# Without this, a failure is silent: set -e exits, the log says nothing, and the
-# release looks as though it was never seen at all.
+# Installed before anything that can fail, or the failure it exists to report goes
+# unlogged: set -e would exit, the log would say nothing, and the release would look
+# as though it had never been seen at all.
 trap 'log "FAILED (exit $?) at line $LINENO: $BASH_COMMAND"' ERR
+
+# qBittorrent runs this as the container's unprivileged user, but `docker exec`
+# defaults to root, so running it by hand that way leaves root-owned files behind
+# that the real hook then cannot write — which presents as "nothing imports any
+# more". Say so plainly rather than leaving someone to work back from a failing
+# redirect. By hand, run it as: docker exec -u abc qbittorrent /scripts/import.sh
+for path in "$lock_file" "$state_file" "$staging_dir" "$ingest_dir" "$audiobook_dir"; do
+    if [[ -e $path && ! -w $path ]]; then
+        log "cannot write $path (owned by $(stat -c '%U:%G' "$path"), running as $(id -un)); fix its ownership"
+        exit 1
+    fi
+done
+
+touch "$state_file"
 
 # Torrents finishing together run this concurrently. Serialise rather than skip: a
 # run already in flight may have walked the save path before this one's release
