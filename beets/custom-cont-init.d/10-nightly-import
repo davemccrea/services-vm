@@ -1,0 +1,6 @@
+#!/bin/bash
+# Install abc's crontab: nightly quiet import. Strong matches get tagged in place;
+# anything uncertain is skipped and re-offered on the next manual `beet import /music`.
+crontab -u abc - <<'CRON'
+0 4 * * * BEETSDIR=/config flock -n /tmp/beet-import.lock /lsiopy/bin/beet import -q /music >> /config/nightly-import.log 2>&1
+CRON

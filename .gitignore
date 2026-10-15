@@ -62,3 +62,7 @@ calibre-web-automated/calibre-library/
 qbittorrent/downloads/
 papra/app-data/
 papra/ingestion/
+
+# beets: keep config.yaml, ignore the library DB, logs and state
+beets/config/*
+!beets/config/config.yaml

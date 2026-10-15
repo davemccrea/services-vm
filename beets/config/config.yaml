@@ -1,0 +1,39 @@
+# Tag files in place: never copy, move or rename anything in /music.
+directory: /music
+library: /config/musiclibrary.blb
+
+plugins: musicbrainz chroma info missing web lastgenre lyrics
+
+import:
+  copy: no
+  move: no
+  write: yes
+  incremental: yes
+  # re-offer albums skipped in quiet mode on the next import
+  incremental_skip_later: yes
+  resume: ask
+  log: /config/import.log
+  # In quiet mode (-q), skip anything that isn't a strong match
+  quiet_fallback: skip
+
+match:
+  strong_rec_thresh: 0.10
+
+# Genres from Last.fm tags, filtered through beets' genre whitelist.
+# force: replace the inconsistent genres the files came with.
+lastgenre:
+  count: 3
+  force: yes
+  keep_existing: no
+  source: album
+  # Last.fm conflates these artists with same-named bands
+  ignorelist:
+    Passenger:
+      - .*metal.*
+
+# Prefer time-synced (LRC) lyrics; don't overwrite tracks that already have lyrics.
+# google needs an API key, so it's left out.
+lyrics:
+  synced: yes
+  force: no
+  sources: lrclib genius lrcmux

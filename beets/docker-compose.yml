@@ -1,0 +1,19 @@
+services:
+  beets:
+    image: lscr.io/linuxserver/beets:latest
+    container_name: beets
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Helsinki
+    volumes:
+      - ./config:/config
+      - /mnt/Media/Music:/music
+      - ./custom-cont-init.d:/custom-cont-init.d:ro
+    # chroma fingerprints via GStreamer, which leaks ~2-3 fds per track;
+    # the default 1024 limit runs out partway through a full-library import
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    restart: unless-stopped
