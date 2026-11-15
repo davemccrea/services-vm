@@ -6,9 +6,12 @@ services:
     volumes:
       - ./config:/config
       - ./metadata:/metadata
-      # Hardlinks made by the qBittorrent completion script; the bytes are shared
-      # with the seeding torrents, so this costs no extra disk.
-      - ../qbittorrent/downloads/_library/audiobooks:/audiobooks
+      # Hardlinks made by qbittorrent/scripts/import.sh; the bytes are shared with
+      # the seeding torrents, so this costs no extra disk. One folder per book and
+      # nothing else at this level: Audiobookshelf reads a title from a book's
+      # folder, and treats the shallowest directory containing audio as a book, so a
+      # loose audio file here would turn the whole library into a single item.
+      - ../qbittorrent/downloads/library/audiobooks:/audiobooks
     environment:
       - TZ=Europe/Helsinki
     restart: unless-stopped

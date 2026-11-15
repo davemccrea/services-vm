@@ -11,9 +11,11 @@ services:
       - TRUSTED_PROXY_COUNT=1
     volumes:
       - ./config:/config
-      # Lives inside the qBittorrent downloads tree so the completion script can
-      # hardlink finished books in without crossing a mount point.
-      - ../qbittorrent/downloads/_ingest:/cwa-book-ingest
+      # Lives inside the qBittorrent downloads tree so qbittorrent/scripts/import.sh
+      # can hardlink finished books in without crossing a mount point. CWA deletes
+      # each book as it ingests it; that only removes this link, never the seeding
+      # copy the torrent shares the bytes with.
+      - ../qbittorrent/downloads/library/ingest:/cwa-book-ingest
       - ./calibre-library:/calibre-library
       - ./calibre-plugins:/config/.config/calibre/plugins
     ports:

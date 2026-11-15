@@ -13,9 +13,11 @@ services:
       - ./downloads:/downloads #optional
       - ./scripts:/scripts:ro
       # NB: the CWA ingest folder and the Audiobookshelf library live *inside*
-      # ./downloads on purpose. Hardlinks cannot cross mount points, even when
-      # both sides are the same host filesystem, so everything the completion
-      # script links between has to sit under this one bind mount.
+      # ./downloads on purpose, under ./downloads/library. Hardlinks cannot cross
+      # mount points, even when both sides are the same host filesystem, so
+      # everything scripts/import.sh links between has to sit under this one bind
+      # mount. Everything under library/ is a hardlink and can be deleted and
+      # rebuilt by running that script; the save paths hold the only real copy.
     ports:
       - "192.168.1.102:8081:8081"
       - 51413:51413
