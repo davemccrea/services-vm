@@ -8,8 +8,8 @@ services:
       - TZ=Europe/Helsinki
     volumes:
       - ./config:/config
-      - /opt/stacks/shared/downloads:/downloads
-      - /opt/stacks/shared/incomplete-downloads:/incomplete-downloads
+      - ../shared/downloads:/downloads
+      - ../shared/incomplete-downloads:/incomplete-downloads
     ports:
       - "192.168.1.102:8080:8080"
-    restart: always
+    restart: unless-stopped

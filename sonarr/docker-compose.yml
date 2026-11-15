@@ -8,8 +8,8 @@ services:
       - TZ=Europe/Helsinki
     volumes:
       - ./config:/config
-      - /opt/stacks/shared/downloads:/downloads
+      - ../shared/downloads:/downloads
       - /mnt/Media/TV:/tv
     ports:
       - "192.168.1.102:8989:8989"
-    restart: always
+    restart: unless-stopped

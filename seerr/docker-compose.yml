@@ -4,11 +4,11 @@ services:
     init: true
     container_name: seerr
     environment:
-      - LOG_LEVEL=debug
+      - LOG_LEVEL=info
       - TZ=Europe/Helsinki
       - PORT=5055 #optional
     ports:
-      - 5055:5055
+      - "192.168.1.102:5055:5055"
     volumes:
       - ./config:/app/config
     healthcheck:

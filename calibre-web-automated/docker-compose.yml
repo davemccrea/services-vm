@@ -19,7 +19,7 @@ services:
       - ./calibre-library:/calibre-library
       - ./calibre-plugins:/config/.config/calibre/plugins
     ports:
-      - 8083:8083
+      - "192.168.1.102:8083:8083"
     restart: unless-stopped
 
   tunnel:

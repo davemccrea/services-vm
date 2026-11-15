@@ -2,7 +2,6 @@ services:
   bookstack:
     image: lscr.io/linuxserver/bookstack:latest
     container_name: bookstack
-    env_file: .env
     environment:
       - PUID=1000
       - PGID=1000
@@ -16,12 +15,11 @@ services:
       - DB_PASSWORD=${DB_PASSWORD}
     volumes:
       - ./config:/config
-    restart: always
+    restart: unless-stopped
 
   mariadb:
     image: lscr.io/linuxserver/mariadb:latest
     container_name: bookstack-db
-    env_file: .env
     environment:
       - PUID=1000
       - PGID=1000
@@ -32,13 +30,12 @@ services:
       - MYSQL_PASSWORD=${DB_PASSWORD}
     volumes:
       - ./mariadb:/config
-    restart: always
+    restart: unless-stopped
 
   tunnel:
     container_name: cloudflared-tunnel
     image: cloudflare/cloudflared
-    restart: always
+    restart: unless-stopped
     command: tunnel run
-    env_file: .env
     environment:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN}

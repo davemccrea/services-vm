@@ -8,6 +8,9 @@ services:
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_EXTRA_ARGS=--accept-dns=false --netfilter-mode=off
       - TS_USERSPACE=false
+      # Skip `tailscale up` when state exists: at boot it fails before the network
+      # is ready, the sidecar restarts, and beszel is left in the dead netns.
+      - TS_AUTH_ONCE=true
     volumes:
       - ./tailscale/state:/var/lib/tailscale
     cap_add:

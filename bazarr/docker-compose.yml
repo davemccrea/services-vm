@@ -12,5 +12,5 @@ services:
       - /mnt/Media/Movies:/movies
       - /mnt/Media/TV:/tv
     ports:
-      - 6767:6767
+      - "192.168.1.102:6767:6767"
     restart: unless-stopped

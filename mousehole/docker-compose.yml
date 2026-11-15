@@ -14,4 +14,4 @@ services:
     ports:
       - "192.168.1.102:5010:5010"
     env_file: .env
-    restart: always
+    restart: unless-stopped
