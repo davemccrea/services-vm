@@ -1,0 +1,24 @@
+# Serves only Immich share links to the internet (via Cloudflare Tunnel); Immich itself stays Tailscale/LAN-only.
+services:
+  immich-public-proxy:
+    image: alangrainger/immich-public-proxy:latest
+    container_name: immich-public-proxy
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: 10m
+    environment:
+      TZ: Europe/Helsinki
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      IMMICH_URL: http://192.168.1.102:2283
+
+  tunnel:
+    container_name: immich-public-proxy-tunnel
+    image: cloudflare/cloudflared
+    restart: unless-stopped
+    command: tunnel run
+    depends_on:
+      - immich-public-proxy
+    env_file: .env
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
