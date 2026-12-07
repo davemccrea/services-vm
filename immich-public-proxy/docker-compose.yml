@@ -11,6 +11,9 @@ services:
       TZ: Europe/Helsinki
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
       IMMICH_URL: http://192.168.1.102:2283
+    volumes:
+      # allowDownload 1 = follow each share link's "Allow download" switch in Immich
+      - ./config.json:/app/config.json:ro
 
   tunnel:
     container_name: immich-public-proxy-tunnel
