@@ -68,3 +68,6 @@ papra/ingestion/
 # beets: keep config.yaml, ignore the library DB, logs and state
 beets/config/*
 !beets/config/config.yaml
+
+# Own git repo, deployed from here
+dinnerplans/
