@@ -8,6 +8,8 @@ tsdproxy/config/.authkey
 *.pyc
 
 # Service config dirs that are entirely runtime state
+icloudpd/config/
+icloudpd/retry.log
 bookstack/config/
 sonarr/config/
 radarr/config/

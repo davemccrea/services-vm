@@ -1,0 +1,27 @@
+# One-off: downloads Jennie's iCloud back catalogue, then exits. New photos come via PhotoSync. Delete this stack once done.
+services:
+  icloudpd:
+    image: icloudpd/icloudpd:latest
+    container_name: icloudpd
+    # david:users on the NAS, so files land like the rest of Pictures (setgid dir keeps group users)
+    user: "1000:100"
+    environment:
+      - TZ=Europe/Helsinki
+    command: >
+      icloudpd
+      --username ${ICLOUD_USERNAME}
+      --directory /data
+      --folder-structure {:%Y/%m}
+      --screenshot-directory /data/_Screenshots
+      --file-match-policy name-id7
+      --cookie-directory /config
+      --password-provider webui
+      --mfa-provider webui
+      --no-progress-bar
+    volumes:
+      - ./config:/config
+      - /mnt/Pictures/Jennie:/data
+    # login page: Apple ID password + 2FA code, needed at first start and when the session expires (~2 months)
+    ports:
+      - "192.168.1.102:8091:8080"
+    restart: "no"
