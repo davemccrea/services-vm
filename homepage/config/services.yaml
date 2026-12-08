@@ -54,12 +54,6 @@
         siteMonitor: http://192.168.1.102:1221
         icon: papra.svg
 
-- Home Automation:
-    - Home Assistant:
-        href: https://hass.internal.mccrea.link
-        siteMonitor: http://192.168.1.103:8123
-        icon: home-assistant.svg
-
 - Downloads:
     - SABnzbd:
         href: https://sabnzbd.internal.mccrea.link
@@ -93,12 +87,15 @@
         href: https://www.myanonamouse.net/
         icon: mdi-book-open-page-variant
     - Mousehole:
-        description: Keeps the MAM seedbox IP current
         href: http://192.168.1.102:5010
         siteMonitor: http://192.168.1.102:5010
         icon: mdi-rodent
 
 - Infrastructure:
+    - Home Assistant:
+        href: https://hass.internal.mccrea.link
+        siteMonitor: http://192.168.1.103:8123
+        icon: home-assistant.svg
     - Proxmox VE:
         href: https://pve.internal.mccrea.link
         siteMonitor: https://192.168.1.100:8006

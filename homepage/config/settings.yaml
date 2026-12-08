@@ -4,12 +4,15 @@
 
 statusStyle: dot
 
+useEqualHeights: true
+
 layout:
   Media:
     style: row
     columns: 3
   Documents:
-  Home Automation:
+    style: row
+    columns: 4
   Downloads:
     style: row
     columns: 4

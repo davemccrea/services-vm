@@ -24,12 +24,6 @@
     units: metric
     cache: 15
 
-- datetime:
-    format:
-      dateStyle: long
-      timeStyle: short
-      hourCycle: h23
-
 - search:
     provider: duckduckgo
     target: _blank
