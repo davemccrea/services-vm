@@ -9,8 +9,7 @@ providers:
 # Groups named here are shown in this order (all of them, so adding Backups doesn't move the rest).
 layout:
   Infrastructure: {}
-  Backups:
-    initiallyCollapsed: true
+  Backups: {}
   Documents: {}
   Home Automation: {}
   Media: {}
