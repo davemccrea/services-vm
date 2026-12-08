@@ -11,5 +11,7 @@ services:
         required: false
     volumes:
       - ./config:/app/config
+      - /mnt/Media:/mnt/Media:ro
+      - /mnt/Pictures:/mnt/Pictures:ro
     network_mode: host
     restart: unless-stopped
