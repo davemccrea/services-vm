@@ -16,6 +16,20 @@
     label: NAS Pictures
     disk: /mnt/Pictures
 
+- openmeteo:
+    label: Weather
+    latitude: 63.11
+    longitude: 21.63
+    timezone: Europe/Helsinki
+    units: metric
+    cache: 15
+
+- datetime:
+    format:
+      dateStyle: long
+      timeStyle: short
+      hourCycle: h23
+
 - search:
     provider: duckduckgo
     target: _blank

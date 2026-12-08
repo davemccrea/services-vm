@@ -3,3 +3,15 @@
 # https://gethomepage.dev/configs/settings/
 
 statusStyle: dot
+
+layout:
+  Media:
+    style: row
+    columns: 3
+  Documents:
+  Home Automation:
+  Downloads:
+    style: row
+    columns: 4
+  Infrastructure:
+  Backups:
