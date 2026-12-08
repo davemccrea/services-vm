@@ -19,6 +19,10 @@
         href: https://seerr.internal.mccrea.link
         siteMonitor: http://192.168.1.102:5055
         icon: jellyseerr.svg
+        widget:
+          type: jellyseerr
+          url: http://192.168.1.102:5055
+          key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
     - Audiobookshelf:
         href: https://audiobookshelf.internal.mccrea.link
         siteMonitor: http://192.168.1.102:13378
