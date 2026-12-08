@@ -48,10 +48,6 @@
         href: https://sabnzbd.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8080/sabnzbd/
         icon: sabnzbd.svg
-        widget:
-          type: sabnzbd
-          url: http://192.168.1.102:8080
-          key: "{{HOMEPAGE_VAR_SABNZBD_KEY}}"
     - qBittorrent:
         href: https://qbittorrent.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8081

@@ -22,7 +22,3 @@
     timezone: Europe/Helsinki
     units: metric
     cache: 15
-
-- search:
-    provider: duckduckgo
-    target: _blank
