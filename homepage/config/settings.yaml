@@ -3,6 +3,7 @@
 # https://gethomepage.dev/configs/settings/
 
 statusStyle: dot
+headerStyle: boxed
 
 layout:
   Media:
