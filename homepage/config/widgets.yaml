@@ -3,12 +3,18 @@
 # https://gethomepage.dev/configs/info-widgets/
 
 - resources:
+    label: VM
     cpu: true
     memory: true
-    disk:
-      - /
-      - /mnt/Media
-      - /mnt/Pictures
+    disk: /
+
+- resources:
+    label: NAS Media
+    disk: /mnt/Media
+
+- resources:
+    label: NAS Pictures
+    disk: /mnt/Pictures
 
 - search:
     provider: duckduckgo
