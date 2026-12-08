@@ -5,11 +5,3 @@
 providers:
   openweathermap: openweathermapapikey
   weatherapi: weatherapiapikey
-
-# Groups named here are shown in this order (all of them, so adding Backups doesn't move the rest).
-layout:
-  Infrastructure: {}
-  Backups: {}
-  Documents: {}
-  Home Automation: {}
-  Media: {}

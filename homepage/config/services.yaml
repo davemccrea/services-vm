@@ -29,7 +29,7 @@
         widget:
           type: customapi
           url: http://192.168.1.104/borg-status.json
-          refreshInterval: 60000
+          refreshInterval: 300000
           display: dynamic-list
           mappings:
             items: jobs
