@@ -4,6 +4,13 @@
         href: https://jellyfin.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8096
         icon: jellyfin.svg
+        widget:
+          type: jellyfin
+          url: http://192.168.1.102:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
+          version: 2
+          enableBlocks: true
+          enableNowPlaying: true
     - Immich:
         href: https://immich.internal.mccrea.link
         siteMonitor: http://192.168.1.102:2283
