@@ -1,8 +1,3 @@
 ---
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/bookmarks
-
-- Trackers:
-    - MyAnonaMouse:
-        - abbr: MAM
-          href: https://www.myanonamouse.net/
+# Kept empty on purpose: if this file is missing, Homepage recreates it with sample bookmarks.
+[]

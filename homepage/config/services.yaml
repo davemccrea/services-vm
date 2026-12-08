@@ -3,22 +3,18 @@
     - Proxmox VE:
         href: https://pve.internal.mccrea.link
         siteMonitor: https://192.168.1.100:8006
-        statusStyle: "dot"
         icon: proxmox.svg
     - OpenMediaVault:
         href: https://omv.internal.mccrea.link
         siteMonitor: http://192.168.1.104
-        statusStyle: "dot"
         icon: openmediavault.svg
     - AdGuard Home:
         href: https://adguard.internal.mccrea.link
         siteMonitor: http://192.168.1.105
-        statusStyle: "dot"
         icon: adguard-home.svg
     - Beszel:
         href: https://beszel.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8090
-        statusStyle: "dot"
         icon: beszel.svg
 
 - Backups:
@@ -40,84 +36,82 @@
     - BookStack:
         href: https://wiki.mccrea.link
         siteMonitor: https://wiki.mccrea.link
-        statusStyle: "dot"
         icon: bookstack.svg
     - Papra:
         href: https://papra.internal.mccrea.link
         siteMonitor: http://192.168.1.102:1221
-        statusStyle: "dot"
         icon: papra.svg
     - FreshRSS:
         href: https://freshrss.mccrea.link
         siteMonitor: http://192.168.1.102:8084
-        statusStyle: "dot"
         icon: freshrss.svg
+    - DinnerPlans:
+        href: https://dinnerplans.mccrea.link
+        siteMonitor: https://dinnerplans.mccrea.link
+        icon: mdi-silverware-fork-knife
 
 - Home Automation:
     - Home Assistant:
         href: https://hass.internal.mccrea.link
         siteMonitor: http://192.168.1.103:8123
-        statusStyle: "dot"
         icon: home-assistant.svg
 
 - Media:
     - Jellyfin:
         href: https://jellyfin.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8096
-        statusStyle: "dot"
         icon: jellyfin.svg
     - Seerr:
         href: https://seerr.internal.mccrea.link
         siteMonitor: http://192.168.1.102:5055
-        statusStyle: "dot"
         icon: jellyseerr.svg
     - Navidrome:
         href: https://navidrome.internal.mccrea.link
         siteMonitor: http://192.168.1.102:4533
-        statusStyle: "dot"
         icon: navidrome.svg
     - Immich:
         href: https://immich.internal.mccrea.link
         siteMonitor: http://192.168.1.102:2283
-        statusStyle: "dot"
         icon: immich.svg
-    - SABnzbd:
-        href: https://sabnzbd.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:8080/sabnzbd/
-        statusStyle: "dot"
-        icon: sabnzbd.svg
-    - qBittorrent:
-        href: https://qbittorrent.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:8081
-        statusStyle: "dot"
-        icon: qbittorrent.svg
-    - Radarr:
-        href: https://radarr.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:7878
-        statusStyle: "dot"
-        icon: radarr.svg
-    - Sonarr:
-        href: https://sonarr.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:8989
-        statusStyle: "dot"
-        icon: sonarr.svg
-    - Bazarr:
-        href: https://bazarr.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:6767
-        statusStyle: "dot"
-        icon: bazarr.svg
-    - Prowlarr:
-        href: https://prowlarr.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:9696
-        statusStyle: "dot"
-        icon: prowlarr.svg
     - Audiobookshelf:
         href: https://audiobookshelf.internal.mccrea.link
         siteMonitor: http://192.168.1.102:13378
-        statusStyle: "dot"
         icon: audiobookshelf.svg
     - Calibre-Web:
         href: https://calibre.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8083
-        statusStyle: "dot"
         icon: calibre.svg
+
+- Downloads:
+    - SABnzbd:
+        href: https://sabnzbd.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:8080/sabnzbd/
+        icon: sabnzbd.svg
+    - qBittorrent:
+        href: https://qbittorrent.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:8081
+        icon: qbittorrent.svg
+    - Radarr:
+        href: https://radarr.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:7878
+        icon: radarr.svg
+    - Sonarr:
+        href: https://sonarr.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:8989
+        icon: sonarr.svg
+    - Bazarr:
+        href: https://bazarr.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:6767
+        icon: bazarr.svg
+    - Prowlarr:
+        href: https://prowlarr.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:9696
+        icon: prowlarr.svg
+    - Mousehole:
+        description: Keeps the MAM seedbox IP current
+        href: http://192.168.1.102:5010
+        siteMonitor: http://192.168.1.102:5010
+        icon: mdi-rodent
+    - MyAnonaMouse:
+        href: https://www.myanonamouse.net/
+        icon: mdi-book-open-page-variant

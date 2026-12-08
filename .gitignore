@@ -34,6 +34,11 @@ seerr/config/cache/
 
 # Homepage logs (config yaml files are worth keeping)
 homepage/config/logs/
+# Unused; Homepage recreates them from its templates when missing
+homepage/config/docker.yaml
+homepage/config/kubernetes.yaml
+homepage/config/proxmox.yaml
+homepage/config/custom.js
 
 # Tailscale sidecar state (node keys and credentials)
 **/tailscale/state/
