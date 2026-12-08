@@ -10,16 +10,6 @@
         siteMonitor: http://192.168.1.104
         statusStyle: "dot"
         icon: openmediavault.svg
-        description: Borg backups (borg-status on the NAS)
-        widget:
-          type: customapi
-          url: http://192.168.1.104/borg-status.json
-          refreshInterval: 60000
-          display: dynamic-list
-          mappings:
-            items: jobs
-            name: name
-            label: summary
     - AdGuard Home:
         href: https://adguard.internal.mccrea.link
         siteMonitor: http://192.168.1.105
@@ -30,6 +20,21 @@
         siteMonitor: http://192.168.1.102:8090
         statusStyle: "dot"
         icon: beszel.svg
+
+- Backups:
+    - Borg:
+        href: https://omv.internal.mccrea.link
+        description: Last run per job (borg-status on the NAS, updated every 5 minutes)
+        icon: borg.svg
+        widget:
+          type: customapi
+          url: http://192.168.1.104/borg-status.json
+          refreshInterval: 60000
+          display: dynamic-list
+          mappings:
+            items: jobs
+            name: name
+            label: summary
 
 - Documents:
     - BookStack:
