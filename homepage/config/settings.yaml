@@ -4,12 +4,13 @@
 
 statusStyle: dot
 
-useEqualHeights: true
-
 layout:
-  Media:
+  Overview:
     style: row
     columns: 3
+  Media:
+    style: row
+    columns: 4
   Documents:
     style: row
     columns: 4

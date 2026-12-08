@@ -1,5 +1,5 @@
 ---
-- Media:
+- Overview:
     - Jellyfin:
         href: https://jellyfin.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8096
@@ -11,10 +11,6 @@
           version: 2
           enableBlocks: true
           enableNowPlaying: true
-    - Immich:
-        href: https://immich.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:2283
-        icon: immich.svg
     - Seerr:
         href: https://seerr.internal.mccrea.link
         siteMonitor: http://192.168.1.102:5055
@@ -23,6 +19,20 @@
           type: jellyseerr
           url: http://192.168.1.102:5055
           key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
+    - SABnzbd:
+        href: https://sabnzbd.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:8080/sabnzbd/
+        icon: sabnzbd.svg
+        widget:
+          type: sabnzbd
+          url: http://192.168.1.102:8080
+          key: "{{HOMEPAGE_VAR_SABNZBD_KEY}}"
+
+- Media:
+    - Immich:
+        href: https://immich.internal.mccrea.link
+        siteMonitor: http://192.168.1.102:2283
+        icon: immich.svg
     - Audiobookshelf:
         href: https://audiobookshelf.internal.mccrea.link
         siteMonitor: http://192.168.1.102:13378
@@ -55,14 +65,6 @@
         icon: papra.svg
 
 - Downloads:
-    - SABnzbd:
-        href: https://sabnzbd.internal.mccrea.link
-        siteMonitor: http://192.168.1.102:8080/sabnzbd/
-        icon: sabnzbd.svg
-        widget:
-          type: sabnzbd
-          url: http://192.168.1.102:8080
-          key: "{{HOMEPAGE_VAR_SABNZBD_KEY}}"
     - qBittorrent:
         href: https://qbittorrent.internal.mccrea.link
         siteMonitor: http://192.168.1.102:8081
