@@ -1,0 +1,39 @@
+# Self-hosted RustDesk ID (hbbs) + relay (hbbr) for remote family support.
+# Router forwards TCP 21115-21117 and UDP 21116 to this VM.
+# Clients: ID server = rustdesk.mccrea.link, Key = contents of data/id_ed25519.pub
+services:
+  hbbs:
+    container_name: rustdesk-hbbs
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs
+    network_mode: host
+    volumes:
+      - ./data:/root
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+
+  hbbr:
+    container_name: rustdesk-hbbr
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr
+    network_mode: host
+    volumes:
+      - ./data:/root
+    restart: unless-stopped
+
+  # Keeps rustdesk.mccrea.link pointed at the home IP (dynamic). DNS-only, not proxied.
+  ddns:
+    container_name: rustdesk-ddns
+    image: favonia/cloudflare-ddns:latest
+    network_mode: host
+    user: 1000:1000
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+      DOMAINS: rustdesk.mccrea.link
+      PROXIED: "false"
+      IP6_PROVIDER: none
+    restart: unless-stopped
