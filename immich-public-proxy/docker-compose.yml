@@ -1,7 +1,17 @@
 # Serves only Immich share links to the internet (via Cloudflare Tunnel); Immich itself stays Tailscale/LAN-only.
 services:
   immich-public-proxy:
-    image: alangrainger/immich-public-proxy:latest
+    # Built here from a clone of the fork davemccrea/immich-public-proxy in
+    # ./src (git-ignored), which adds a "Save to Photos" button (Web Share API).
+    # Upstream: alangrainger/immich-public-proxy. See README.
+    build:
+      context: ./src
+      args:
+        # Static assets are cached for a year under /share/static/<version>/,
+        # so each build needs its own version or browsers keep stale JS.
+        # Set by the deploy command in the README (fork's commit hash).
+        PACKAGE_VERSION: ${IPP_VERSION:-fork}
+    image: immich-public-proxy:local
     container_name: immich-public-proxy
     restart: unless-stopped
     logging:
