@@ -74,3 +74,5 @@ beets/config/*
 
 # Own git repo, deployed from here
 dinnerplans/
+# Fork checkout the immich-public-proxy image is built from
+immich-public-proxy/src/
