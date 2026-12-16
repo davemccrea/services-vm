@@ -25,6 +25,8 @@ Logs go to `~/.local/state/<job>/`. Add these lines back with `crontab -e` after
 
 Serves Immich share links publicly at `https://photos.mccrea.link` through a Cloudflare Tunnel (`tunnel` service, `TUNNEL_TOKEN` in `.env`; the public hostname route is set in the Cloudflare dashboard). Only shared albums and assets are reachable; Immich itself stays on the LAN and Tailscale. `config.json` `allowDownload: 1` follows each share's own "allow download" setting.
 
+Runs the fork `davemccrea/immich-public-proxy` (image `ghcr.io/davemccrea/immich-public-proxy:latest`, built by the fork's GitHub Actions on each push to `main`), which adds a "Save to Photos" button: on iPhone, iPad and Mac it opens the share sheet, whose "Save Image" puts the original in Apple Photos. Merge upstream releases into the fork to stay current. The fork is private, so its image package must be made public or the VM must `docker login ghcr.io`.
+
 ## Backups
 
 Only the weekly Proxmox backup of the whole VM (USB drive on `pve`) covers this VM. Immich's database also goes off-site, as above; the other stacks' data (Papra, BookStack, FreshRSS, …) and `.env` files do not.
