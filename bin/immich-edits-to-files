@@ -41,8 +41,9 @@ def orientation(p):
     return int(v) if v in {str(k) for k in ORI} else 1
 
 def set_orientation(p, ori):
-    # in place: same file, so its owner and permissions stay (a new file from here would land as david over NFS)
-    subprocess.run(['exiftool', '-q', '-P', '-overwrite_original_in_place', '-n', f'-Orientation={ori}', p], check=True)
+    # Not in place: NFS lets only a file's owner set its time, and -P must keep the modified time (the photo's time).
+    # The rewritten file lands as david:users, as every write from this VM does.
+    subprocess.run(['exiftool', '-q', '-P', '-overwrite_original', '-n', f'-Orientation={ori}', p], check=True)
 
 keys = {}
 if os.path.exists(KEYS):
