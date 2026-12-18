@@ -2,6 +2,7 @@
 **/.env
 **/docker-compose.env
 tsdproxy/config/.authkey
+immich/edits-to-files.keys
 
 # Python bytecode caches
 **/__pycache__/
